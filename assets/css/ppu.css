@@ -1,0 +1,62 @@
+/* PPU guide component, scoped to #ppu-guide to coexist with Cayman. */
+#ppu-guide { --ppu-ink:#102335; --ppu-muted:#5f7184; --ppu-line:#d9e5ee; --ppu-bg:#f4f8fc; --ppu-teal:#0d9488; --ppu-blue:#2563eb; color:var(--ppu-ink); line-height:1.7; font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+#ppu-guide *, #ppu-guide *::before, #ppu-guide *::after { box-sizing:border-box; }
+#ppu-guide .ppu-hero { border-radius:20px; padding:28px 30px; margin:12px 0 22px; background:linear-gradient(125deg,#0c2547,#0b6169); color:white; position:relative; overflow:hidden; }
+#ppu-guide .ppu-hero::after{content:"</>";position:absolute;right:14px;bottom:-14px;font-size:110px;font-weight:750;color:rgba(255,255,255,.07);pointer-events:none}
+#ppu-guide .ppu-hero h1 {margin:5px 0 8px;font-size:clamp(1.45rem,3vw,2rem);color:#fff;letter-spacing:.01em}
+#ppu-guide .ppu-hero p {margin:0;color:#d4eaf1;max-width:690px}
+#ppu-guide .ppu-eyebrow {font-weight:700;font-size:.78rem;letter-spacing:.09em;color:#86e2da}
+#ppu-guide .ppu-chips {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#ppu-guide .ppu-chip {padding:4px 10px;border-radius:40px;background:rgba(255,255,255,.14);font-size:.77rem;color:#fff;border:1px solid rgba(255,255,255,.16)}
+#ppu-guide .ppu-input-panel{border:1px solid #a7d9d3;background:linear-gradient(135deg,#f5fffd,#f4f8ff);padding:23px;border-radius:16px;margin:20px 0 24px;box-shadow:0 6px 24px rgba(15,57,75,.06)}
+#ppu-guide .ppu-input-panel h2{font-size:1.2rem;margin:0 0 7px;color:#122c42}
+#ppu-guide .ppu-input-panel p{margin:0 0 14px;color:var(--ppu-muted);font-size:.94rem}
+#ppu-guide .ppu-formrow{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch}
+#ppu-guide .ppu-formrow input{flex:1;min-width:180px;max-width:500px;padding:12px 15px;border-radius:10px;border:1px solid #91b8c8;background:white;color:#152c40;font-size:1rem;outline:none}
+#ppu-guide .ppu-formrow input:focus{border-color:#0d9488;box-shadow:0 0 0 3px #0d948824}
+#ppu-guide .ppu-formrow input[aria-invalid="true"]{border-color:#dc2626}
+#ppu-guide button {cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}
+#ppu-guide button:disabled{cursor:not-allowed;opacity:.5}
+#ppu-guide button:focus-visible{outline:3px solid #94d3f3;outline-offset:2px}
+#ppu-guide .ppu-secondary-button{border:1px solid #bed3df;background:#fff;color:#16415c;padding:10px 14px;border-radius:10px;font-weight:650}
+#ppu-guide .ppu-secondary-button:hover{background:#edf8ff}
+#ppu-guide .ppu-feedback{font-size:.86rem;margin:10px 0 0!important;color:#0f766e!important;min-height:1.3rem}
+#ppu-guide .ppu-feedback-error{color:#a51b30!important}
+#ppu-guide .ppu-path-line{padding:13px 14px;background:#fff;border:1px solid #d8ecea;border-radius:10px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#ppu-guide .ppu-path-line code{background:transparent;border:none;color:#123e62;overflow-wrap:anywhere;font-size:.9rem}
+#ppu-guide .ppu-path-line span{font-weight:700;font-size:.85rem}
+#ppu-guide .ppu-warning{background:#fff8e9;border-left:4px solid #dd9830;border-radius:8px;padding:13px 16px;margin:14px 0;color:#674818;font-size:.92rem}
+#ppu-guide .ppu-warning[hidden]{display:none}
+#ppu-guide .ppu-toc{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ppu-line);padding-bottom:16px;margin:0 0 18px}
+#ppu-guide .ppu-toc a{padding:5px 10px;border:1px solid #d7e4ec;border-radius:8px;font-size:.8rem;background:#f5f9fc;color:#24516b;text-decoration:none}
+#ppu-guide .ppu-toc a:hover{background:#e8f6fa}
+#ppu-guide section.ppu-section{margin:26px 0 32px;scroll-margin-top:30px}
+#ppu-guide .ppu-section h2{font-size:1.32rem;border-bottom:1px solid var(--ppu-line);padding:0 0 9px;margin:0 0 15px;color:#122f4d}
+#ppu-guide .ppu-section h3{font-size:1.05rem;color:#153e55;margin:19px 0 8px}
+#ppu-guide .ppu-section p{margin:8px 0 11px;color:#405b70}
+#ppu-guide .ppu-section li{margin:4px 0;color:#405b70}
+#ppu-guide .ppu-section strong{color:#19394f}
+#ppu-guide .ppu-code{border:1px solid #1f3e59;background:#0d1d2b;border-radius:12px;overflow:hidden;margin:10px 0 18px;box-shadow:0 4px 14px rgba(15,33,50,.08)}
+#ppu-guide .ppu-code-header{background:#172e40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;color:#b6cad9;font-size:.8rem}
+#ppu-guide .ppu-code-header span{font-weight:650}
+#ppu-guide .ppu-copy{padding:5px 11px;border-radius:7px;border:1px solid #59758b;color:#e9f4fb;background:#24435b;font-size:.77rem;font-weight:700;min-width:78px}
+#ppu-guide .ppu-copy:hover:not(:disabled){background:#31647b}
+#ppu-guide pre{margin:0;padding:15px!important;background:transparent!important;color:#e6f4fd!important;white-space:pre-wrap;overflow-x:auto;line-height:1.7;font-size:.86rem;border:none!important;}
+#ppu-guide pre code{color:inherit;background:transparent;border:0;padding:0;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:inherit}
+#ppu-guide .ppu-note{padding:12px 15px;border-radius:10px;background:#edf5fb;border:1px solid #d6e6f1;color:#3c5d75;font-size:.9rem;margin:11px 0}
+#ppu-guide .ppu-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:14px 0}
+#ppu-guide .ppu-card{border:1px solid #dce6ee;border-radius:12px;padding:13px 15px;background:#fff}
+#ppu-guide .ppu-card b{display:block;margin-bottom:4px}
+#ppu-guide .ppu-card p{margin:0;font-size:.85rem}
+#ppu-guide .ppu-steps{padding-left:1.45rem}
+#ppu-guide .ppu-steps > li{margin-bottom:12px;padding-left:3px}
+#ppu-guide .ppu-tablewrap{overflow-x:auto}
+#ppu-guide table{min-width:520px;display:table;width:100%;border-collapse:collapse;margin:12px 0}
+#ppu-guide th,#ppu-guide td{border:1px solid var(--ppu-line);padding:8px 10px;text-align:left;font-size:.86rem}
+#ppu-guide th{background:#eef5fa}
+#ppu-guide td code{overflow-wrap:anywhere;font-size:.8rem}
+#ppu-guide .ppu-mini {display:inline-flex;align-items:center;gap:6px;float:right;border:1px solid #d0e0ea;background:#fff;border-radius:6px;padding:2px 7px;font-size:.75rem;color:#20617a}
+#ppu-guide .ppu-footer{border-top:1px solid var(--ppu-line);padding-top:20px;margin-top:28px;color:var(--ppu-muted);font-size:.86rem}
+#ppu-guide .ppu-dynamic{overflow-wrap:anywhere}
+#ppu-guide .ppu-label{font-weight:700;color:#25465f}
+@media(max-width:600px){#ppu-guide .ppu-hero{padding:23px 18px}#ppu-guide .ppu-input-panel{padding:17px}#ppu-guide .ppu-path-line{align-items:flex-start}#ppu-guide .ppu-mini{float:none;margin-top:8px}#ppu-guide .ppu-section h2{font-size:1.18rem}}
