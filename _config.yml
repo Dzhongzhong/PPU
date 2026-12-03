@@ -1,5 +1,7 @@
 title: "AI & Code Lab"
 description: "AI · Python · 科研环境 · 编程实践"
+url: "https://dzhongzhong.github.io"
+baseurl: "/PPU"
 lang: zh-CN
 theme: jekyll-theme-cayman
 markdown: kramdown
@@ -8,3 +10,4 @@ permalink: /posts/:year/:month/:day/:title/
 show_downloads: false
 exclude:
   - README.md
+  - CLAUDE.md

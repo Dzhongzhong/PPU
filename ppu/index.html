@@ -3,8 +3,10 @@ layout: default
 title: "PPU Python 环境恢复操作指南"
 permalink: /ppu/
 ---
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/ppu.css' | relative_url }}">
-<div id="ppu-guide">
+{% include site-nav.html %}
+<div id="ppu-guide" class="ppu-guide">
   <div class="ppu-hero">
     <div class="ppu-eyebrow">AI & CODE LAB / SYSTEM NOTES</div>
     <h1>PPU Python 环境恢复操作指南</h1>
@@ -135,7 +137,7 @@ permalink: /ppu/
   </section>
   <footer class="ppu-footer">
     <p>本文为可重复使用的个人技术笔记。网页中的命令全部由浏览器在本地生成；运行前请确认服务器路径、环境名称、文件内容与实际实例一致。</p>
-    <p><a href="{{ '/' | relative_url }}">← 返回博客首页</a> · <a href="{{ '/about/' | relative_url }}">关于我</a></p>
+    <p><a href="{{ '/' | relative_url }}">← 返回博客首页</a> · <a href="{{ '/unzip/' | relative_url }}">ZIP 解压指南</a> · <a href="{{ '/about/' | relative_url }}">关于我</a></p>
   </footer>
 </div>
 <script defer src="{{ '/assets/js/ppu.js' | relative_url }}"></script>

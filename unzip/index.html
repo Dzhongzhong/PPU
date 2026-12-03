@@ -1,0 +1,123 @@
+---
+layout: default
+title: "PPU 平台 ZIP 压缩包解压操作指南"
+permalink: /unzip/
+---
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/ppu.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/unzip.css' | relative_url }}">
+{% include site-nav.html %}
+<div id="unzip-guide" class="ppu-guide">
+  <div class="ppu-hero">
+    <div class="ppu-eyebrow">AI &amp; CODE LAB / LINUX NOTES</div>
+    <h1>PPU 平台 ZIP 压缩包解压操作指南</h1>
+    <p>通过 MobaXterm 把 Windows 本地的 ZIP 上传到 PPU 服务器后，在 Linux 终端直接解压。输入项目名、压缩包名和目标目录，页面中的路径与命令会实时更新，并可一键复制。</p>
+    <div class="ppu-chips"><span class="ppu-chip">MobaXterm 上传</span><span class="ppu-chip">Linux / unzip</span><span class="ppu-chip">无需激活 venv</span><span class="ppu-chip">动态目录变量</span></div>
+  </div>
+
+  <div class="ppu-input-panel" id="variables">
+    <h2>① 设置三个变量</h2>
+    <p>修改任意输入框，下方所有路径、命令和说明会立即更新。默认值对应上传到 <code>/workspace/SR/Baselines.zip</code> 的情况。</p>
+    <div class="unzip-vars">
+      <div class="unzip-field">
+        <label class="ppu-label" for="unzip-project-name">PROJECT_NAME · 项目文件夹名称</label>
+        <input id="unzip-project-name" type="text" value="SR" autocomplete="off" maxlength="64" spellcheck="false" inputmode="text" placeholder="例如 SR、SR2、MyProject" aria-describedby="unzip-project-error">
+        <p id="unzip-project-error" class="unzip-field-error" role="status" aria-live="polite"></p>
+      </div>
+      <div class="unzip-field">
+        <label class="ppu-label" for="unzip-zip-name">ZIP_NAME · ZIP 压缩包名称</label>
+        <input id="unzip-zip-name" type="text" value="Baselines.zip" autocomplete="off" maxlength="128" spellcheck="false" inputmode="text" placeholder="例如 Baselines.zip" aria-describedby="unzip-zip-error">
+        <p id="unzip-zip-error" class="unzip-field-error" role="status" aria-live="polite"></p>
+      </div>
+      <div class="unzip-field">
+        <label class="ppu-label" for="unzip-target-dir">TARGET_DIR · 解压目标文件夹</label>
+        <input id="unzip-target-dir" type="text" value="Baselines" autocomplete="off" maxlength="64" spellcheck="false" inputmode="text" placeholder="例如 Baselines" aria-describedby="unzip-target-error">
+        <p id="unzip-target-error" class="unzip-field-error" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="unzip-actions">
+      <button id="unzip-reset" class="ppu-secondary-button" type="button">恢复默认值</button>
+      <span id="unzip-target-suggestion" class="unzip-suggestion" hidden></span>
+    </div>
+    <p id="unzip-feedback" class="ppu-feedback" role="status" aria-live="polite">正在生成默认路径与命令…</p>
+
+    <div class="ppu-path-line"><span>项目根目录</span><code class="ppu-dynamic" data-template="{projectDir}" data-depends="project">/workspace/SR</code><button class="ppu-secondary-button" type="button" data-copy="path:projectDir" data-depends="project">复制路径</button></div>
+    <div class="ppu-path-line"><span>压缩包完整路径</span><code class="ppu-dynamic" data-template="{zipPath}" data-depends="project,zip">/workspace/SR/Baselines.zip</code><button class="ppu-secondary-button" type="button" data-copy="path:zipPath" data-depends="project,zip">复制路径</button></div>
+    <div class="ppu-path-line"><span>解压目标目录</span><code class="ppu-dynamic" data-template="{targetPath}/" data-depends="project,target">/workspace/SR/Baselines/</code><button class="ppu-secondary-button" type="button" data-copy="path:targetPath" data-depends="project,target">复制路径</button></div>
+    <div class="ppu-note">项目名和目标目录只允许英文字母、数字、下划线和短横线，且必须以字母或数字开头；压缩包名必须以 <code>.zip</code> 结尾。所有命令都在浏览器本地生成，不会上传你的输入。</div>
+  </div>
+
+  <nav class="ppu-toc" aria-label="本文目录">
+    <a href="#variables">变量设置</a><a href="#check">检查压缩包</a><a href="#inspect">查看结构</a><a href="#method-a">方式 A</a><a href="#method-b">方式 B</a><a href="#result">检查结果</a><a href="#enter">进入项目</a><a href="#notes">注意事项</a>
+  </nav>
+
+  <section id="check" class="ppu-section">
+    <h2>1. 检查压缩包是否上传成功</h2>
+    <p>先用 MobaXterm 的 SFTP 面板把 Windows 本地的 <code data-template="{zipName}" data-depends="zip">Baselines.zip</code> 上传到项目根目录 <code data-template="{projectDir}" data-depends="project">/workspace/SR</code>，然后在服务器终端确认文件存在：</p>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 检查压缩包</span><button class="ppu-copy" type="button" data-copy="checkZip" data-depends="project,zip" disabled aria-label="复制检查压缩包命令">复制命令</button></div><pre><code data-command="checkZip" data-depends="project,zip">ls -lh "/workspace/SR/Baselines.zip"</code></pre></div>
+    <div class="ppu-note">如果提示 <code>No such file or directory</code>，说明上传路径或文件名与输入不一致。请先修正路径，不要继续解压。</div>
+  </section>
+
+  <section id="inspect" class="ppu-section">
+    <h2>2. 解压前查看压缩包内部结构</h2>
+    <p>先列出压缩包内的前 20 项，判断它是否已经包含目标顶层文件夹：</p>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 查看压缩包内容</span><button class="ppu-copy" type="button" data-copy="listZip" data-depends="project,zip" disabled aria-label="复制查看压缩包内容命令">复制命令</button></div><pre><code data-command="listZip" data-depends="project,zip">unzip -l "/workspace/SR/Baselines.zip" | head -n 20</code></pre></div>
+    <p>观察输出中每条路径的开头：</p>
+    <ul class="ppu-steps">
+      <li>若路径形如 <code data-template="{targetName}/main.py" data-depends="target">Baselines/main.py</code>，说明压缩包<strong>已经包含</strong> <code data-template="{targetName}/" data-depends="target">Baselines/</code> 顶层文件夹，应选择<strong>方式 B</strong>。</li>
+      <li>若只看到 <code>main.py</code>、<code>src/...</code> 等路径，<strong>没有</strong> <code data-template="{targetName}/" data-depends="target">Baselines/</code> 这一层，则应选择<strong>方式 A</strong>，由 <code>-d</code> 指定目标目录。</li>
+    </ul>
+    <div class="ppu-note">这一步决定后面使用方式 A 还是方式 B。先看清楚结构，再选择其中一种执行。</div>
+  </section>
+
+  <section id="method-a" class="ppu-section">
+    <h2>3. 解压方式 A：指定目标文件夹</h2>
+    <div class="unzip-choice unzip-choice--a"><span class="unzip-badge">A</span><div><strong>适用情况：</strong>压缩包内部<strong>没有</strong> <code data-template="{targetName}" data-depends="target">Baselines</code> 顶层文件夹，文件直接散落在压缩包根目录。<p>使用 <code>-d</code> 指定解压目录，把内容放进 <code data-template="{targetPath}/" data-depends="project,target">/workspace/SR/Baselines/</code>。</p></div></div>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 方式 A：指定目标文件夹</span><button class="ppu-copy" type="button" data-copy="unzipInto" data-depends="project,zip,target" disabled aria-label="复制方式A解压命令">复制命令</button></div><pre><code data-command="unzipInto" data-depends="project,zip,target">cd "/workspace/SR" &amp;&amp; unzip "Baselines.zip" -d "Baselines"</code></pre></div>
+    <div class="ppu-path-line"><span>方式 A 的预期目录</span><code class="ppu-dynamic" data-template="{targetPath}/" data-depends="project,target">/workspace/SR/Baselines/</code><button class="ppu-secondary-button" type="button" data-copy="path:targetPath" data-depends="project,target">复制路径</button></div>
+  </section>
+
+  <div class="unzip-divider">方式 A 与方式 B 二选一</div>
+
+  <section id="method-b" class="ppu-section">
+    <h2>4. 解压方式 B：直接解压</h2>
+    <div class="unzip-choice unzip-choice--b"><span class="unzip-badge">B</span><div><strong>适用情况：</strong>压缩包内部<strong>已经包含</strong> <code data-template="{targetName}/" data-depends="target">Baselines/</code> 顶层文件夹，直接在当前项目目录解压即可。<p>不需要再加 <code>-d</code>，否则可能得到双层同名目录。</p></div></div>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 方式 B：直接解压</span><button class="ppu-copy" type="button" data-copy="unzipHere" data-depends="project,zip" disabled aria-label="复制方式B解压命令">复制命令</button></div><pre><code data-command="unzipHere" data-depends="project,zip">cd "/workspace/SR" &amp;&amp; unzip "Baselines.zip"</code></pre></div>
+    <div class="ppu-warning"><strong>方式 A 和方式 B 是两种不同的解压方式，不要连续执行。</strong>根据第 2 步看到的内部结构选择其中一种。方式 B 只有在确认压缩包具有预期顶层目录时，输出目录才符合预期；否则可能产生 <code data-template="{targetName}/{targetName}/" data-depends="target">Baselines/Baselines/</code> 这样的双层同名目录。</div>
+  </section>
+
+  <section id="result" class="ppu-section">
+    <h2>5. 检查解压结果</h2>
+    <p>解压完成后，查看目标目录中的内容：</p>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 检查解压结果</span><button class="ppu-copy" type="button" data-copy="checkResult" data-depends="project,target" disabled aria-label="复制检查解压结果命令">复制命令</button></div><pre><code data-command="checkResult" data-depends="project,target">ls -lh "/workspace/SR/Baselines/"</code></pre></div>
+    <p>正常情况下，应能看到 <code data-template="{targetPath}/" data-depends="project,target">/workspace/SR/Baselines/</code> 下的文件列表，而不是又一层同名目录。</p>
+  </section>
+
+  <section id="enter" class="ppu-section">
+    <h2>6. 进入解压后的项目</h2>
+    <div class="ppu-code"><div class="ppu-code-header"><span>Bash · 进入项目目录</span><button class="ppu-copy" type="button" data-copy="cdTarget" data-depends="project,target" disabled aria-label="复制进入项目目录命令">复制命令</button></div><pre><code data-command="cdTarget" data-depends="project,target">cd "/workspace/SR/Baselines"</code></pre></div>
+    <div class="ppu-note"><strong>解压 ZIP 不需要激活 Python 虚拟环境。</strong><code>unzip</code> 是系统命令，直接在服务器终端执行即可。如果后续要运行 Python 代码，再按环境恢复指南激活对应的 venv。</div>
+    <p>需要回到项目根目录时，可以执行 <code data-template="cd {projectDir}" data-depends="project">cd /workspace/SR</code>。</p>
+  </section>
+
+  <section id="notes" class="ppu-section">
+    <h2>7. 注意事项</h2>
+    <ul class="ppu-steps">
+      <li><strong>解压 ZIP 压缩包不需要激活 Python 虚拟环境。</strong>本页所有命令都在普通服务器终端中执行。</li>
+      <li><strong>首先检查压缩包是否存在。</strong>上传路径或文件名不一致时，先修正再解压。</li>
+      <li><strong>首先检查压缩包内部目录结构。</strong>用 <code>unzip -l</code> 判断是否需要 <code>-d</code>，避免出现双层同名目录。</li>
+      <li><strong>只解压来源可信的压缩包。</strong>不要解压来源不明或内容不可控的 ZIP 文件。</li>
+      <li><strong>注意目标目录中的已有文件。</strong>解压前确认目标目录是否已有同名内容，避免意外覆盖。</li>
+      <li><strong>不默认使用 <code>unzip -o</code> 强制覆盖文件。</strong>让 unzip 在冲突时提示，确认后再决定如何处理。</li>
+      <li><strong>不默认删除已有项目目录或原始压缩包。</strong>保留原始 ZIP，便于重新解压或核对内容。</li>
+      <li><strong>如果系统没有安装 unzip：</strong>终端提示 <code>unzip: command not found</code> 时，请联系服务器管理员安装；不要擅自修改服务器系统环境。</li>
+      <li><strong>本页不会连接服务器。</strong>所有命令都在你的浏览器本地生成；项目名、压缩包名和目标目录只保存在本机浏览器中，不会上传到博客或第三方服务。</li>
+    </ul>
+  </section>
+
+  <footer class="ppu-footer">
+    <p>本文为可重复使用的个人技术笔记。网页中的命令全部由浏览器在本地生成；运行前请确认服务器路径、压缩包名称和目录结构与实际实例一致。</p>
+    <p><a href="{{ '/' | relative_url }}">← 返回博客首页</a> · <a href="{{ '/ppu/' | relative_url }}">PPU 环境恢复指南</a> · <a href="{{ '/about/' | relative_url }}">关于我</a></p>
+  </footer>
+</div>
+<script defer src="{{ '/assets/js/unzip.js' | relative_url }}"></script>

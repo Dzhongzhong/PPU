@@ -1,72 +1,122 @@
-# AI & Code Lab — PPU Python 环境恢复博客模板
+# AI & Code Lab — PPU 技术博客
 
-这是一个可直接部署到 GitHub Pages 的 Jekyll 博客，包含完整的 PPU Python 环境恢复交互教程。
+这是部署在 GitHub Pages 上的个人技术博客，使用 Jekyll + Markdown + HTML/CSS/JavaScript 构建，主要记录 PPU 服务器、Python 环境和科研计算中的可复用操作。
 
-## 最重要的功能
+- 博客首页：<https://dzhongzhong.github.io/PPU/>
+- GitHub 仓库：<https://github.com/Dzhongzhong/PPU>
+- 站点基路径：`/PPU`
 
-打开 `/ppu/`，在顶部输入项目目录名，例如 `SR`、`SR2`、`MyProject`。本页所有相关路径及命令会自动更新，每一段都可一键复制。不需要修改网站源代码。
+## 当前博客
 
-仅支持字母、数字、下划线和连字符的单层项目目录名，且需以字母或数字开头，以避免 shell 路径注入。
+| 文章 | 分类 | 地址 |
+| --- | --- | --- |
+| PPU Python 环境恢复操作指南（交互式） | Python / PPU / 环境配置 | <https://dzhongzhong.github.io/PPU/ppu/> |
+| PPU 平台 ZIP 压缩包解压操作指南（交互式） | Linux / PPU / 文件管理 | <https://dzhongzhong.github.io/PPU/unzip/> |
 
-**重要**：归档的 Python `venv` 可能含有原来的绝对路径。更改页面上的目录名不能保证整个虚拟环境可以迁移。指南内有路径一致性检查。
+两篇交互式指南都支持在浏览器中修改变量、实时生成命令、逐条复制，不依赖后端服务。
 
-## 部署到 GitHub Pages
+## 目录结构
 
-1. 注册并登录 https://github.com 。
-2. 创建**公开**仓库，名称严格为 `你的GitHub用户名.github.io`。
-3. 下载本站的 zip 包，并**先在 Windows 解压**。不要把未解压的 zip 文件直接上传到仓库。
-4. 在仓库的 Code 页面点击 `Add file` → `Upload files`，将解压后的这些**文件及文件夹本身**上传到仓库的**根目录**（不是再套一层 `ppu-blog-starter` 目录）：
-   - `_config.yml`
-   - `index.md`
-   - `about.md`
-   - `ppu/`
-   - `assets/`
-   - `_posts/`
-   - `README.md`
-5. 点击 `Commit changes`，提交到默认分支 `main`。
-6. 打开仓库 `Settings` → `Pages`，在 `Build and deployment` 中选 `Deploy from a branch`、`main`、`/(root)`，点 `Save`。
-7. 等 GitHub Pages 部署成功后，访问：
-   - 首页：`https://你的用户名.github.io/`
-   - 交互式 PPU 指南：`https://你的用户名.github.io/ppu/`
-8. 若出现 404 或页面未更新，请查看仓库 `Actions` → Pages 构建任务并稍后刷新。
+```text
+PPU/
+├── _config.yml                 # Jekyll 配置（url、baseurl、主题）
+├── _includes/
+│   └── site-nav.html           # 全站导航
+├── _posts/                     # Markdown 文章
+├── index.md                    # 首页与文章列表
+├── about.md                    # 关于页
+├── ppu/index.html              # PPU Python 环境恢复交互页
+├── unzip/index.html            # PPU ZIP 解压交互页
+├── assets/
+│   ├── css/
+│   │   ├── site.css            # 导航与首页样式
+│   │   ├── ppu.css             # 交互式指南共享样式
+│   │   └── unzip.css           # ZIP 页面专属样式
+│   └── js/
+│       ├── ppu.js              # 环境恢复命令生成器
+│       └── unzip.js            # ZIP 解压命令生成器
+├── CLAUDE.md                   # 长期维护规则
+└── README.md
+```
 
-## 后续发 Markdown 博客
+## 本地运行
 
-在 `_posts/` 中创建 `YYYY-MM-DD-your-title.md`，文件顶部放 Jekyll front matter：
+需要 Ruby 和 Jekyll。首次使用：
+
+```bash
+gem install jekyll
+```
+
+在仓库根目录启动本地预览：
+
+```bash
+jekyll serve --baseurl "/PPU"
+```
+
+然后访问 <http://localhost:4000/PPU/>。
+
+> `_config.yml` 中的 `baseurl` 是 `/PPU`，与 GitHub Pages 项目站点路径一致。如果本地不需要子路径，可以临时使用 `jekyll serve --baseurl ""`，但提交前不要修改线上配置。
+
+## 添加新文章
+
+1. 在 `_posts/` 新建 `YYYY-MM-DD-your-title.md`。
+2. 添加 front matter：
 
 ```markdown
 ---
 layout: default
-title: "我的新文章"
-date: 2026-12-02
+title: "文章标题"
+date: 2026-12-03
+categories: [Linux, PPU]
+tags: [Linux, PPU, unzip]
 ---
-
-# 我的新文章
 
 正文内容……
 ```
 
-GitHub Pages 重新构建后，文章会自动出现在首页“最新文章”。
+3. 如果文章需要出现在首页“精选教程”，同步修改 `index.md` 中的卡片。
+4. 本地预览确认后提交。
 
-## 更改博客名称
+## 添加新的交互式命令生成器
 
-修改根目录 `_config.yml` 的 `title` 和 `description`，再提交。
+建议复用现有结构：
 
-## 文件结构
+1. 新建页面目录，例如 `your-tool/index.html`，设置 `permalink: /your-tool/`。
+2. 页面引入共享样式 `assets/css/site.css`、`assets/css/ppu.css`，需要时新增独立 CSS。
+3. 页面根元素使用独立 `id`，并引入 `assets/css/ppu.css`。共享样式目前通过 `:is(#ppu-guide, #unzip-guide)` 作用于两个交互页；新增页面时需把新页面 ID 加入该作用域，或编写独立样式。
+4. 新建 `assets/js/your-tool.js`，只在浏览器本地生成命令。
+5. 所有用户输入必须经过白名单校验，禁止路径分隔符、引号、换行和 Shell 特殊字符。
+6. 使用 `textContent` 渲染用户输入，避免 XSS。
+7. 为每条命令提供复制按钮，并处理复制失败提示。
+8. 更新首页卡片、导航和 `_posts/` 中的文章入口。
 
+## GitHub Pages 部署
+
+当前部署方式：
+
+- 仓库为 Public。
+- 发布分支：`main`。
+- 发布目录：`/(root)`。
+- GitHub Pages 使用 Jekyll 构建，无需自定义 GitHub Actions。
+- 站点地址：<https://dzhongzhong.github.io/PPU/>。
+
+推送 `main` 后，GitHub Pages 会重新构建。可在仓库 `Actions` 页面查看 `pages build and deployment` 任务，或直接访问线上地址确认。
+
+## 提交与维护流程
+
+```bash
+git status
+git diff
+git diff --check
+git add <本次修改的文件>
+git commit -m "docs: describe your change"
+git push origin main
 ```
-_config.yml
-index.md
-about.md
-_posts/2026-12-02-ppu-python-env-recovery.md
-ppu/index.html
-assets/css/ppu.css
-assets/js/ppu.js
-README.md
-```
 
-## 注意
+维护约定：
 
-- 不需要 GitHub Actions 配置文件或服务器端程序；GitHub Pages 的 Jekyll 构建和浏览器端 JavaScript 即可。
-- `visdiff_env.tar.gz` 是用于 PPU 服务器的虚拟环境压缩包，**不要上传到公开的 GitHub 博客仓库**。
-- 公开网站中不要放 API Key、密码、私人数据或敏感代码。
+- 不提交密码、Token、API Key、私钥、服务器凭据或真实实验数据。
+- 不删除已有文章或对外链接；需要删除时先确认。
+- 不强制推送，不使用 `git reset --hard` 丢弃未提交内容。
+- 修改后在本地检查命令生成、复制按钮、移动端布局和原有页面。
+- 推送后检查 GitHub Pages 构建结果，再报告线上链接。
