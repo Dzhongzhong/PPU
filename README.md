@@ -15,7 +15,18 @@
 | PPU Python 环境恢复操作指南（交互式） | Python / PPU / 环境配置 | <https://dzhongzhong.github.io/PPU/ppu/> |
 | PPU 平台 ZIP 压缩包解压操作指南（交互式） | Linux / PPU / 文件管理 | <https://dzhongzhong.github.io/PPU/unzip/> |
 
-两篇交互式指南都支持在浏览器中修改变量、实时生成命令、逐条复制，不依赖后端服务。
+两篇交互式指南都支持在浏览器中修改变量、实时生成命令、逐条复制，不依赖后端服务；变量输入区之后、教程目录之前都提供了快捷命令面板。
+
+## 交互式变量与快捷命令
+
+| 页面 | 可修改变量 | 快捷命令 |
+| --- | --- | --- |
+| PPU Python 环境恢复 | `PROJECT_NAME`、`ENV_NAME` | 7 条：创建目录、检查备份、解压、激活、验证、进入代码、重新备份 |
+| PPU ZIP 解压 | `PROJECT_NAME`、`ZIP_NAME`、`TARGET_DIR` | 6 条：检查压缩包、查看结构、方式 A、方式 B、检查结果、进入目录 |
+
+- PPU 环境恢复页默认环境名为 `visdiff`；备份包名按 `<ENV_NAME>_env.tar.gz`、新备份按 `<ENV_NAME>_env_new.tar.gz` 生成。
+- 两个页面都会在输入合法后实时更新快捷命令和下方全部示例；输入非法时显示字段错误，并禁用依赖该变量的复制按钮。
+- ZIP 页面的方式 A 与方式 B 互斥，页面中用醒目提示说明“二选一，不要连续执行”。
 
 ## 目录结构
 
@@ -105,12 +116,13 @@ tags: [Linux, PPU, unzip]
 
 1. 新建页面目录，例如 `your-tool/index.html`，front matter 中设置 `permalink: /your-tool/`、`hide_title: true`。
 2. 通过 `extra_css` 引入 `assets/css/ppu.css`；需要额外样式时再新建独立 CSS。
-3. 页面根元素使用独立 `id`。共享样式目前通过 `:is(#ppu-guide, #unzip-guide)` 作用于两个交互页；新增页面时需把新页面 ID 加入该作用域，或编写独立样式。
-4. 新建 `assets/js/your-tool.js`，只在浏览器本地生成命令。
-5. 所有用户输入必须经过白名单校验，禁止路径分隔符、引号、换行和 Shell 特殊字符。
-6. 使用 `textContent` 渲染用户输入，避免 XSS。
-7. 为每条命令提供复制按钮，并处理复制失败提示。
-8. 更新首页卡片和 `_posts/` 中的文章入口。
+3. 在变量输入区之后、教程目录之前加入快捷命令面板（3–8 条），复用 `.ppu-quick-panel`、`.ppu-quick-list`、`.ppu-quick-item` 等共享样式；互斥操作（例如 ZIP 的方式 A/B）必须明确标注“二选一”。
+4. 页面根元素使用独立 `id`。共享样式目前通过 `:is(#ppu-guide, #unzip-guide)` 作用于两个交互页；新增页面时需把新页面 ID 加入该作用域，或编写独立样式。
+5. 新建 `assets/js/your-tool.js`，只在浏览器本地生成命令；快捷命令和正文命令使用同一套 `data-command` 键，确保变量变化时同步更新。
+6. 所有用户输入必须经过白名单校验，禁止路径分隔符、引号、换行和 Shell 特殊字符。
+7. 使用 `textContent` 渲染用户输入，避免 XSS。
+8. 为每条命令提供复制按钮，并处理复制失败提示。
+9. 更新首页卡片和 `_posts/` 中的文章入口。
 
 ## GitHub Pages 部署
 
@@ -140,5 +152,5 @@ git push origin main
 - 不提交密码、Token、API Key、私钥、服务器凭据或真实实验数据。
 - 不删除已有文章或对外链接；需要删除时先确认。
 - 不强制推送，不使用 `git reset --hard` 丢弃未提交内容。
-- 修改后在本地检查命令生成、复制按钮、导航、移动端布局和原有页面。
+- 修改后在本地检查命令生成、快捷命令面板、复制按钮、导航、移动端布局和原有页面。
 - 推送后检查 GitHub Pages 构建结果，再报告线上链接。

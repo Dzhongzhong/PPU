@@ -50,7 +50,7 @@
     .filter(Boolean);
 
   const interpolate = (value, ctx) => value.replace(
-    /\{(project|zip|target|projectDir|zipPath|targetPath)\}/g,
+    /\{(project|zip|target|zipName|targetName|projectDir|zipPath|targetPath)\}/g,
     (_, name) => ctx[name] || ''
   );
 
@@ -101,6 +101,8 @@
         project: values.project,
         zip: values.zip,
         target: values.target,
+        zipName: values.zip,
+        targetName: values.target,
         projectDir,
         zipPath,
         targetPath,

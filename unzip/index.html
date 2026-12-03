@@ -47,8 +47,51 @@ extra_css:
     <div class="ppu-note">项目名和目标目录只允许英文字母、数字、下划线和短横线，且必须以字母或数字开头；压缩包名必须以 <code>.zip</code> 结尾。所有命令都在浏览器本地生成，不会上传你的输入。</div>
   </div>
 
+  <section class="ppu-quick-panel" id="quick" aria-labelledby="unzip-quick-title">
+    <div class="ppu-quick-head">
+      <div>
+        <p class="ppu-quick-eyebrow">QUICK COMMANDS</p>
+        <h2 id="unzip-quick-title">快捷命令</h2>
+        <p>变量已按上方输入实时生成。先检查压缩包和内部结构，再在方式 A / B 中二选一。</p>
+      </div>
+    </div>
+    <div class="ppu-quick-list">
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>1. 检查压缩包</strong><span>确认上传成功</span></div>
+        <div class="ppu-quick-cmd"><code data-command="checkZip" data-depends="project,zip">ls -lh "/workspace/SR/Baselines.zip"</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="checkZip" data-depends="project,zip" disabled>复制</button>
+      </div>
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>2. 查看内部结构</strong><span>判断有没有目标顶层目录</span></div>
+        <div class="ppu-quick-cmd"><code data-command="listZip" data-depends="project,zip">unzip -l "/workspace/SR/Baselines.zip" | head -n 20</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="listZip" data-depends="project,zip" disabled>复制</button>
+      </div>
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>3. 解压方式 A</strong><span>压缩包内没有目标顶层目录时用</span></div>
+        <div class="ppu-quick-cmd"><code data-command="unzipInto" data-depends="project,zip,target">cd "/workspace/SR" &amp;&amp; unzip "Baselines.zip" -d "Baselines"</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="unzipInto" data-depends="project,zip,target" disabled>复制</button>
+      </div>
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>4. 解压方式 B</strong><span>压缩包内已有目标顶层目录时用</span></div>
+        <div class="ppu-quick-cmd"><code data-command="unzipHere" data-depends="project,zip">cd "/workspace/SR" &amp;&amp; unzip "Baselines.zip"</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="unzipHere" data-depends="project,zip" disabled>复制</button>
+      </div>
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>5. 检查解压结果</strong><span>确认目标目录内容</span></div>
+        <div class="ppu-quick-cmd"><code data-command="checkResult" data-depends="project,target">ls -lh "/workspace/SR/Baselines/"</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="checkResult" data-depends="project,target" disabled>复制</button>
+      </div>
+      <div class="ppu-quick-item">
+        <div class="ppu-quick-label"><strong>6. 进入项目目录</strong><span>开始使用解压后的文件</span></div>
+        <div class="ppu-quick-cmd"><code data-command="cdTarget" data-depends="project,target">cd "/workspace/SR/Baselines"</code></div>
+        <button class="ppu-quick-copy" type="button" data-copy="cdTarget" data-depends="project,target" disabled>复制</button>
+      </div>
+    </div>
+    <p class="ppu-quick-note"><strong>方式 A 与方式 B 二选一，不要连续执行。</strong>先看第 2 条的结构输出，再决定使用哪一条。</p>
+  </section>
+
   <nav class="ppu-toc" aria-label="本文目录">
-    <a href="#variables">变量设置</a><a href="#check">检查压缩包</a><a href="#inspect">查看结构</a><a href="#method-a">方式 A</a><a href="#method-b">方式 B</a><a href="#result">检查结果</a><a href="#enter">进入项目</a><a href="#notes">注意事项</a>
+    <a href="#variables">变量设置</a><a href="#quick">快捷命令</a><a href="#check">检查压缩包</a><a href="#inspect">查看结构</a><a href="#method-a">方式 A</a><a href="#method-b">方式 B</a><a href="#result">检查结果</a><a href="#enter">进入项目</a><a href="#notes">注意事项</a>
   </nav>
 
   <section id="check" class="ppu-section">
