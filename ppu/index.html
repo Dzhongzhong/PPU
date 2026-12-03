@@ -39,7 +39,7 @@ extra_css:
     <div class="ppu-path-line"><span>备份文件的服务器位置</span><code class="ppu-dynamic" data-template="{backup}" data-depends="project,env">输入项目名和环境名后显示</code><button class="ppu-secondary-button" type="button" data-copy="path:{backup}" disabled>复制路径</button></div>
     <div class="ppu-path-line"><span>Python 环境位置</span><code class="ppu-dynamic" data-template="{env}" data-depends="project,env">输入项目名和环境名后显示</code><button class="ppu-secondary-button" type="button" data-copy="path:{env}" disabled>复制路径</button></div>
     <div id="ppu-relocation-warning" class="ppu-warning" hidden><strong>重要：</strong>当前输入与示例（项目 <code>SR</code> / 环境 <code>visdiff</code>）不同。如果原始虚拟环境是在 <code>/workspace/SR/envs/visdiff</code> 创建的，那么内部激活脚本、可执行文件可能仍记录原路径。虽然本页命令已经更新，也要完成下面的“路径兼容性检查”。</div>
-    <div class="ppu-note"><strong>备份包命名：</strong>本页按 <code>&lt;ENV_NAME&gt;_env.tar.gz</code> 生成备份文件名。如果你的实际压缩包名称不是这个格式，请把 ENV_NAME 设为压缩包的前缀，或手动修改命令中的文件名。</div>
+    <div class="ppu-note"><strong>备份包命名：</strong>本页按 <code>&lt;ENV_NAME&gt;_env.tar.gz</code> 生成备份文件名。如果实际压缩包名称不同，请手动修改命令中的文件名；不要为了匹配压缩包而随意改 ENV_NAME，否则环境目录也会一起变化。</div>
   </div>
 
   <section class="ppu-quick-panel" id="quick" aria-labelledby="quick-title">
@@ -115,7 +115,7 @@ extra_css:
     </ol>
 
 <div class="ppu-path-line"><span>从服务器下载的原始文件</span><code class="ppu-dynamic" data-template="{backup}" data-depends="project,env">输入项目名和环境名后显示</code><button class="ppu-secondary-button" type="button" data-copy="path:{backup}" disabled>复制路径</button></div>
-    <div class="ppu-note">本操作是一次性的前提：如果当前服务器已重置、服务器上没有备份包，则需要先找到之前保存的 Windows 本地备份。博客网页本身不会替你上传或下载 PPU 文件。备份包名按 <code>&lt;ENV_NAME&gt;_env.tar.gz</code> 约定生成；如果实际名称不同，请把 ENV_NAME 调整为对应前缀，或手动修改命令。</div>
+    <div class="ppu-note">本操作是一次性的前提：如果当前服务器已重置、服务器上没有备份包，则需要先找到之前保存的 Windows 本地备份。博客网页本身不会替你上传或下载 PPU 文件。备份包名按 <code>&lt;ENV_NAME&gt;_env.tar.gz</code> 约定生成；如果实际名称不同，请手动修改命令中的文件名，不要只改 ENV_NAME 来迁就压缩包名。</div>
   </section>
 
   <section id="s2" class="ppu-section">
