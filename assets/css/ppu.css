@@ -1,62 +1,76 @@
-/* PPU guide component, scoped to :is(#ppu-guide, #unzip-guide) to coexist with Cayman. */
-:is(#ppu-guide, #unzip-guide) { --ppu-ink:#102335; --ppu-muted:#5f7184; --ppu-line:#d9e5ee; --ppu-bg:#f4f8fc; --ppu-teal:#0d9488; --ppu-blue:#2563eb; color:var(--ppu-ink); line-height:1.7; font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+/* Shared interactive-guide component: CS329Z-inspired structure with deep purple accents. */
+:is(#ppu-guide, #unzip-guide) {
+  --g-ink:#2e2a3b; --g-muted:#6b6580; --g-line:#e5e0ef; --g-soft:#f8f6fc;
+  --g-purple:#4c1d95; --g-purple-dark:#3b0764; --g-purple-mid:#6d28d9; --g-purple-light:#ede9fe;
+  --g-code:#1c1229;
+  color:var(--g-ink); line-height:1.75;
+  font-family:"Source Sans Pro","Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
 :is(#ppu-guide, #unzip-guide) *, :is(#ppu-guide, #unzip-guide) *::before, :is(#ppu-guide, #unzip-guide) *::after { box-sizing:border-box; }
-:is(#ppu-guide, #unzip-guide) .ppu-hero { border-radius:20px; padding:28px 30px; margin:12px 0 22px; background:linear-gradient(125deg,#0c2547,#0b6169); color:white; position:relative; overflow:hidden; }
-:is(#ppu-guide, #unzip-guide) .ppu-hero::after{content:"</>";position:absolute;right:14px;bottom:-14px;font-size:110px;font-weight:750;color:rgba(255,255,255,.07);pointer-events:none}
-:is(#ppu-guide, #unzip-guide) .ppu-hero h1 {margin:5px 0 8px;font-size:clamp(1.45rem,3vw,2rem);color:#fff;letter-spacing:.01em}
-:is(#ppu-guide, #unzip-guide) .ppu-hero p {margin:0;color:#d4eaf1;max-width:690px}
-:is(#ppu-guide, #unzip-guide) .ppu-eyebrow {font-weight:700;font-size:.78rem;letter-spacing:.09em;color:#86e2da}
-:is(#ppu-guide, #unzip-guide) .ppu-chips {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-:is(#ppu-guide, #unzip-guide) .ppu-chip {padding:4px 10px;border-radius:40px;background:rgba(255,255,255,.14);font-size:.77rem;color:#fff;border:1px solid rgba(255,255,255,.16)}
-:is(#ppu-guide, #unzip-guide) .ppu-input-panel{border:1px solid #a7d9d3;background:linear-gradient(135deg,#f5fffd,#f4f8ff);padding:23px;border-radius:16px;margin:20px 0 24px;box-shadow:0 6px 24px rgba(15,57,75,.06)}
-:is(#ppu-guide, #unzip-guide) .ppu-input-panel h2{font-size:1.2rem;margin:0 0 7px;color:#122c42}
-:is(#ppu-guide, #unzip-guide) .ppu-input-panel p{margin:0 0 14px;color:var(--ppu-muted);font-size:.94rem}
-:is(#ppu-guide, #unzip-guide) .ppu-formrow{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch}
-:is(#ppu-guide, #unzip-guide) .ppu-formrow input{flex:1;min-width:180px;max-width:500px;padding:12px 15px;border-radius:10px;border:1px solid #91b8c8;background:white;color:#152c40;font-size:1rem;outline:none}
-:is(#ppu-guide, #unzip-guide) .ppu-formrow input:focus{border-color:#0d9488;box-shadow:0 0 0 3px #0d948824}
-:is(#ppu-guide, #unzip-guide) .ppu-formrow input[aria-invalid="true"]{border-color:#dc2626}
-:is(#ppu-guide, #unzip-guide) button {cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}
-:is(#ppu-guide, #unzip-guide) button:disabled{cursor:not-allowed;opacity:.5}
-:is(#ppu-guide, #unzip-guide) button:focus-visible{outline:3px solid #94d3f3;outline-offset:2px}
-:is(#ppu-guide, #unzip-guide) .ppu-secondary-button{border:1px solid #bed3df;background:#fff;color:#16415c;padding:10px 14px;border-radius:10px;font-weight:650}
-:is(#ppu-guide, #unzip-guide) .ppu-secondary-button:hover{background:#edf8ff}
-:is(#ppu-guide, #unzip-guide) .ppu-feedback{font-size:.86rem;margin:10px 0 0!important;color:#0f766e!important;min-height:1.3rem}
-:is(#ppu-guide, #unzip-guide) .ppu-feedback-error{color:#a51b30!important}
-:is(#ppu-guide, #unzip-guide) .ppu-path-line{padding:13px 14px;background:#fff;border:1px solid #d8ecea;border-radius:10px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-:is(#ppu-guide, #unzip-guide) .ppu-path-line code{background:transparent;border:none;color:#123e62;overflow-wrap:anywhere;font-size:.9rem}
-:is(#ppu-guide, #unzip-guide) .ppu-path-line span{font-weight:700;font-size:.85rem}
-:is(#ppu-guide, #unzip-guide) .ppu-warning{background:#fff8e9;border-left:4px solid #dd9830;border-radius:8px;padding:13px 16px;margin:14px 0;color:#674818;font-size:.92rem}
-:is(#ppu-guide, #unzip-guide) .ppu-warning[hidden]{display:none}
-:is(#ppu-guide, #unzip-guide) .ppu-toc{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ppu-line);padding-bottom:16px;margin:0 0 18px}
-:is(#ppu-guide, #unzip-guide) .ppu-toc a{padding:5px 10px;border:1px solid #d7e4ec;border-radius:8px;font-size:.8rem;background:#f5f9fc;color:#24516b;text-decoration:none}
-:is(#ppu-guide, #unzip-guide) .ppu-toc a:hover{background:#e8f6fa}
-:is(#ppu-guide, #unzip-guide) section.ppu-section{margin:26px 0 32px;scroll-margin-top:30px}
-:is(#ppu-guide, #unzip-guide) .ppu-section h2{font-size:1.32rem;border-bottom:1px solid var(--ppu-line);padding:0 0 9px;margin:0 0 15px;color:#122f4d}
-:is(#ppu-guide, #unzip-guide) .ppu-section h3{font-size:1.05rem;color:#153e55;margin:19px 0 8px}
-:is(#ppu-guide, #unzip-guide) .ppu-section p{margin:8px 0 11px;color:#405b70}
-:is(#ppu-guide, #unzip-guide) .ppu-section li{margin:4px 0;color:#405b70}
-:is(#ppu-guide, #unzip-guide) .ppu-section strong{color:#19394f}
-:is(#ppu-guide, #unzip-guide) .ppu-code{border:1px solid #1f3e59;background:#0d1d2b;border-radius:12px;overflow:hidden;margin:10px 0 18px;box-shadow:0 4px 14px rgba(15,33,50,.08)}
-:is(#ppu-guide, #unzip-guide) .ppu-code-header{background:#172e40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;color:#b6cad9;font-size:.8rem}
-:is(#ppu-guide, #unzip-guide) .ppu-code-header span{font-weight:650}
-:is(#ppu-guide, #unzip-guide) .ppu-copy{padding:5px 11px;border-radius:7px;border:1px solid #59758b;color:#e9f4fb;background:#24435b;font-size:.77rem;font-weight:700;min-width:78px}
-:is(#ppu-guide, #unzip-guide) .ppu-copy:hover:not(:disabled){background:#31647b}
-:is(#ppu-guide, #unzip-guide) pre{margin:0;padding:15px!important;background:transparent!important;color:#e6f4fd!important;white-space:pre-wrap;overflow-x:auto;line-height:1.7;font-size:.86rem;border:none!important;}
-:is(#ppu-guide, #unzip-guide) pre code{color:inherit;background:transparent;border:0;padding:0;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:inherit}
-:is(#ppu-guide, #unzip-guide) .ppu-note{padding:12px 15px;border-radius:10px;background:#edf5fb;border:1px solid #d6e6f1;color:#3c5d75;font-size:.9rem;margin:11px 0}
-:is(#ppu-guide, #unzip-guide) .ppu-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:14px 0}
-:is(#ppu-guide, #unzip-guide) .ppu-card{border:1px solid #dce6ee;border-radius:12px;padding:13px 15px;background:#fff}
-:is(#ppu-guide, #unzip-guide) .ppu-card b{display:block;margin-bottom:4px}
-:is(#ppu-guide, #unzip-guide) .ppu-card p{margin:0;font-size:.85rem}
-:is(#ppu-guide, #unzip-guide) .ppu-steps{padding-left:1.45rem}
-:is(#ppu-guide, #unzip-guide) .ppu-steps > li{margin-bottom:12px;padding-left:3px}
-:is(#ppu-guide, #unzip-guide) .ppu-tablewrap{overflow-x:auto}
-:is(#ppu-guide, #unzip-guide) table{min-width:520px;display:table;width:100%;border-collapse:collapse;margin:12px 0}
-:is(#ppu-guide, #unzip-guide) th,:is(#ppu-guide, #unzip-guide) td{border:1px solid var(--ppu-line);padding:8px 10px;text-align:left;font-size:.86rem}
-:is(#ppu-guide, #unzip-guide) th{background:#eef5fa}
-:is(#ppu-guide, #unzip-guide) td code{overflow-wrap:anywhere;font-size:.8rem}
-:is(#ppu-guide, #unzip-guide) .ppu-mini {display:inline-flex;align-items:center;gap:6px;float:right;border:1px solid #d0e0ea;background:#fff;border-radius:6px;padding:2px 7px;font-size:.75rem;color:#20617a}
-:is(#ppu-guide, #unzip-guide) .ppu-footer{border-top:1px solid var(--ppu-line);padding-top:20px;margin-top:28px;color:var(--ppu-muted);font-size:.86rem}
-:is(#ppu-guide, #unzip-guide) .ppu-dynamic{overflow-wrap:anywhere}
-:is(#ppu-guide, #unzip-guide) .ppu-label{font-weight:700;color:#25465f}
-@media(max-width:600px){:is(#ppu-guide, #unzip-guide) .ppu-hero{padding:23px 18px}:is(#ppu-guide, #unzip-guide) .ppu-input-panel{padding:17px}:is(#ppu-guide, #unzip-guide) .ppu-path-line{align-items:flex-start}:is(#ppu-guide, #unzip-guide) .ppu-mini{float:none;margin-top:8px}:is(#ppu-guide, #unzip-guide) .ppu-section h2{font-size:1.18rem}}
+:is(#ppu-guide, #unzip-guide) .ppu-hero { margin:0 0 24px; padding:8px 0 24px; border-bottom:1px solid var(--g-line); background:transparent; color:var(--g-ink); text-align:center; }
+:is(#ppu-guide, #unzip-guide) .ppu-hero h1 { margin:8px auto 10px; color:var(--g-ink); font-size:clamp(1.9rem,3.4vw,2.5rem); font-weight:300; line-height:1.25; letter-spacing:.01em; }
+:is(#ppu-guide, #unzip-guide) .ppu-hero p { max-width:760px; margin:0 auto; color:var(--g-muted); }
+:is(#ppu-guide, #unzip-guide) .ppu-eyebrow { color:var(--g-purple); font-size:.74rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+:is(#ppu-guide, #unzip-guide) .ppu-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:18px; }
+:is(#ppu-guide, #unzip-guide) .ppu-chip { padding:4px 10px; border:1px solid #d8ccf6; border-radius:40px; background:var(--g-purple-light); color:var(--g-purple-dark); font-size:.77rem; font-weight:600; }
+
+:is(#ppu-guide, #unzip-guide) .ppu-input-panel { margin:20px 0 24px; padding:22px 24px; border:1px solid #ddd6fe; border-top:3px solid var(--g-purple); border-radius:8px; background:linear-gradient(135deg,#faf8ff,#f7f4ff); box-shadow:0 2px 10px rgba(76,29,149,.05); }
+:is(#ppu-guide, #unzip-guide) .ppu-input-panel h2 { margin:0 0 7px; color:var(--g-purple-dark); font-size:1.18rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-input-panel p { margin:0 0 14px; color:var(--g-muted); font-size:.93rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-formrow { display:flex; flex-wrap:wrap; align-items:stretch; gap:9px; }
+:is(#ppu-guide, #unzip-guide) .ppu-formrow input { flex:1; min-width:180px; max-width:500px; padding:11px 14px; border:1px solid #c9bce6; border-radius:4px; background:#fff; color:var(--g-ink); font-size:1rem; outline:none; }
+:is(#ppu-guide, #unzip-guide) .ppu-formrow input:focus { border-color:var(--g-purple-mid); box-shadow:0 0 0 3px rgba(109,40,217,.14); }
+:is(#ppu-guide, #unzip-guide) .ppu-formrow input[aria-invalid="true"] { border-color:#b42318; box-shadow:0 0 0 3px rgba(180,35,24,.12); }
+:is(#ppu-guide, #unzip-guide) button { cursor:pointer; font-family:inherit; transition:background .15s ease,border-color .15s ease; }
+:is(#ppu-guide, #unzip-guide) button:disabled { cursor:not-allowed; opacity:.5; }
+:is(#ppu-guide, #unzip-guide) button:focus-visible { outline:3px solid #b9a5ec; outline-offset:2px; }
+:is(#ppu-guide, #unzip-guide) .ppu-secondary-button { padding:9px 14px; border:1px solid #c9bce6; border-radius:4px; background:#fff; color:var(--g-purple-dark); font-weight:650; }
+:is(#ppu-guide, #unzip-guide) .ppu-secondary-button:hover:not(:disabled) { background:var(--g-purple-light); border-color:#b9a5ec; }
+:is(#ppu-guide, #unzip-guide) .ppu-feedback { min-height:1.3rem; margin:10px 0 0!important; color:var(--g-purple); font-size:.86rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-feedback-error { color:#a51b30!important; }
+:is(#ppu-guide, #unzip-guide) .ppu-path-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:12px 14px; border:1px solid var(--g-line); border-left:3px solid #a78bfa; border-radius:4px; background:#fff; }
+:is(#ppu-guide, #unzip-guide) .ppu-path-line code { border:none; background:transparent; color:var(--g-purple-dark); overflow-wrap:anywhere; font-size:.9rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-path-line span { color:var(--g-ink); font-size:.85rem; font-weight:700; }
+:is(#ppu-guide, #unzip-guide) .ppu-warning { margin:14px 0; padding:13px 16px; border-left:4px solid #dd9830; border-radius:4px; background:#fff8e9; color:#674818; font-size:.92rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-warning[hidden] { display:none; }
+:is(#ppu-guide, #unzip-guide) .ppu-toc { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; padding:10px 12px; border:1px solid var(--g-line); border-radius:4px; background:var(--g-soft); }
+:is(#ppu-guide, #unzip-guide) .ppu-toc a { padding:5px 9px; border:1px solid #ddd6fe; border-radius:3px; background:#fff; color:var(--g-purple-dark); font-size:.8rem; text-decoration:none; }
+:is(#ppu-guide, #unzip-guide) .ppu-toc a:hover { background:var(--g-purple-light); text-decoration:none; }
+:is(#ppu-guide, #unzip-guide) section.ppu-section { margin:30px 0 34px; scroll-margin-top:80px; }
+:is(#ppu-guide, #unzip-guide) .ppu-section h2 { margin:0 0 14px; padding:0 0 8px; border-bottom:1px solid var(--g-line); color:var(--g-purple); font-size:1.35rem; font-weight:700; }
+:is(#ppu-guide, #unzip-guide) .ppu-section h3 { margin:19px 0 8px; color:var(--g-ink); font-size:1.05rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-section p { margin:8px 0 11px; color:#444; }
+:is(#ppu-guide, #unzip-guide) .ppu-section li { margin:4px 0; color:#444; }
+:is(#ppu-guide, #unzip-guide) .ppu-section strong { color:var(--g-ink); }
+:is(#ppu-guide, #unzip-guide) .ppu-code { margin:10px 0 18px; border:1px solid #35234f; border-radius:4px; background:var(--g-code); overflow:hidden; }
+:is(#ppu-guide, #unzip-guide) .ppu-code-header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; background:#2a1b42; color:#cbbde6; font-size:.8rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-code-header span { font-weight:650; }
+:is(#ppu-guide, #unzip-guide) .ppu-copy { min-width:78px; padding:5px 11px; border:1px solid #8b5cf6; border-radius:3px; background:var(--g-purple); color:#fff; font-size:.77rem; font-weight:700; }
+:is(#ppu-guide, #unzip-guide) .ppu-copy:hover:not(:disabled) { background:var(--g-purple-mid); }
+:is(#ppu-guide, #unzip-guide) pre { margin:0; padding:14px!important; border:none!important; background:transparent!important; color:#f3e8ff!important; white-space:pre-wrap; overflow-x:auto; font-size:.86rem; line-height:1.7; }
+:is(#ppu-guide, #unzip-guide) pre code { padding:0; border:0; background:transparent; color:inherit; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:inherit; }
+:is(#ppu-guide, #unzip-guide) .ppu-note { margin:11px 0; padding:12px 15px; border:1px solid var(--g-line); border-left:4px solid #8b5cf6; border-radius:4px; background:var(--g-soft); color:#4b4560; font-size:.9rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; margin:14px 0; }
+:is(#ppu-guide, #unzip-guide) .ppu-card { padding:13px 15px; border:1px solid var(--g-line); border-radius:4px; background:#fff; }
+:is(#ppu-guide, #unzip-guide) .ppu-card b { display:block; margin-bottom:4px; }
+:is(#ppu-guide, #unzip-guide) .ppu-card p { margin:0; font-size:.85rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-steps { padding-left:1.45rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-steps > li { margin-bottom:12px; padding-left:3px; }
+:is(#ppu-guide, #unzip-guide) .ppu-tablewrap { overflow-x:auto; }
+:is(#ppu-guide, #unzip-guide) table { display:table; width:100%; min-width:520px; border-collapse:collapse; margin:12px 0; }
+:is(#ppu-guide, #unzip-guide) th, :is(#ppu-guide, #unzip-guide) td { padding:8px 10px; border:1px solid var(--g-line); text-align:left; font-size:.86rem; }
+:is(#ppu-guide, #unzip-guide) th { background:#f3effc; color:var(--g-purple-dark); }
+:is(#ppu-guide, #unzip-guide) td code { overflow-wrap:anywhere; font-size:.8rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-mini { display:inline-flex; float:right; align-items:center; gap:6px; padding:2px 7px; border:1px solid var(--g-line); border-radius:3px; background:#fff; color:var(--g-purple); font-size:.75rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-footer { margin-top:28px; padding-top:20px; border-top:1px solid var(--g-line); color:var(--g-muted); font-size:.86rem; }
+:is(#ppu-guide, #unzip-guide) .ppu-footer p { color:var(--g-muted); }
+:is(#ppu-guide, #unzip-guide) .ppu-dynamic { overflow-wrap:anywhere; }
+:is(#ppu-guide, #unzip-guide) .ppu-label { color:var(--g-purple-dark); font-weight:700; }
+@media(max-width:640px) {
+  :is(#ppu-guide, #unzip-guide) .ppu-hero { padding-top:0; }
+  :is(#ppu-guide, #unzip-guide) .ppu-hero h1 { font-size:1.7rem; }
+  :is(#ppu-guide, #unzip-guide) .ppu-input-panel { padding:17px; }
+  :is(#ppu-guide, #unzip-guide) .ppu-path-line { align-items:flex-start; }
+  :is(#ppu-guide, #unzip-guide) .ppu-mini { float:none; margin-top:8px; }
+  :is(#ppu-guide, #unzip-guide) .ppu-section h2 { font-size:1.18rem; }
+}

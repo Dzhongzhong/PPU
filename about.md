@@ -2,13 +2,8 @@
 layout: default
 title: 关于我
 permalink: /about/
+description: "关于这个技术博客与作者。"
 ---
-
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-
-{% include site-nav.html %}
-
-# 关于我
 
 你好，欢迎来到我的技术博客！
 

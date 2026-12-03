@@ -1,25 +1,25 @@
-/* ZIP guide layout. Shared component styles live in ppu.css (.ppu-guide). */
+/* ZIP guide layout. Shared component styles live in ppu.css. */
 #unzip-guide .unzip-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:14px 0 4px; }
 #unzip-guide .unzip-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
 #unzip-guide .unzip-field .ppu-label { font-size:.82rem; line-height:1.4; }
-#unzip-guide .unzip-field input { width:100%; padding:11px 14px; border:1px solid #91b8c8; border-radius:10px; background:#fff; color:#152c40; font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:.95rem; outline:none; }
-#unzip-guide .unzip-field input:focus { border-color:#0d9488; box-shadow:0 0 0 3px #0d948824; }
-#unzip-guide .unzip-field input[aria-invalid="true"] { border-color:#dc2626; box-shadow:0 0 0 3px #dc262624; }
-#unzip-guide .unzip-field-error { margin:0!important; min-height:1.2rem; color:#a51b30; font-size:.8rem!important; line-height:1.45; }
+#unzip-guide .unzip-field input { width:100%; padding:11px 14px; border:1px solid #c9bce6; border-radius:4px; background:#fff; color:var(--g-ink); font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:.95rem; outline:none; }
+#unzip-guide .unzip-field input:focus { border-color:var(--g-purple-mid); box-shadow:0 0 0 3px rgba(109,40,217,.14); }
+#unzip-guide .unzip-field input[aria-invalid="true"] { border-color:#b42318; box-shadow:0 0 0 3px rgba(180,35,24,.12); }
+#unzip-guide .unzip-field-error { min-height:1.2rem; margin:0!important; color:#a51b30; font-size:.8rem!important; line-height:1.45; }
 #unzip-guide .unzip-field-error:empty { min-height:0; }
 #unzip-guide .unzip-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:10px 0 0; }
-#unzip-guide .unzip-suggestion { padding:5px 10px; border:1px solid #bfe9df; border-radius:999px; background:#e7f8f4; color:#0f766e; font-size:.82rem; }
+#unzip-guide .unzip-suggestion { padding:5px 10px; border:1px solid #c4b5fd; border-radius:999px; background:var(--g-purple-light); color:var(--g-purple-dark); font-size:.82rem; }
 #unzip-guide .unzip-suggestion[hidden] { display:none; }
-#unzip-guide .unzip-choice { display:flex; align-items:flex-start; gap:13px; margin:12px 0; padding:14px 16px; border:1px solid #d9e5ee; border-radius:12px; background:#f7fbfe; }
-#unzip-guide .unzip-choice--a { border-color:#b7e3d9; background:#f2fbf8; }
-#unzip-guide .unzip-choice--b { border-color:#c7dcf0; background:#f3f8fd; }
+#unzip-guide .unzip-choice { display:flex; align-items:flex-start; gap:13px; margin:12px 0; padding:14px 16px; border:1px solid var(--g-line); border-radius:4px; background:var(--g-soft); }
+#unzip-guide .unzip-choice--a { border-color:#ddd6fe; background:#faf8ff; }
+#unzip-guide .unzip-choice--b { border-color:#e5e0ef; background:#f8f6fc; }
 #unzip-guide .unzip-choice p { margin:4px 0 0; }
-#unzip-guide .unzip-badge { display:grid; flex:none; place-items:center; width:30px; height:30px; border-radius:9px; background:#0d9488; color:#fff; font-weight:800; }
-#unzip-guide .unzip-choice--b .unzip-badge { background:#2563eb; }
-#unzip-guide .unzip-divider { display:flex; align-items:center; gap:12px; margin:24px 0; color:#5f7184; font-size:.82rem; }
-#unzip-guide .unzip-divider::before, #unzip-guide .unzip-divider::after { content:""; flex:1; height:1px; background:#d9e5ee; }
+#unzip-guide .unzip-badge { display:grid; flex:none; place-items:center; width:30px; height:30px; border-radius:4px; background:var(--g-purple); color:#fff; font-weight:800; }
+#unzip-guide .unzip-choice--b .unzip-badge { background:var(--g-purple-mid); }
+#unzip-guide .unzip-divider { display:flex; align-items:center; gap:12px; margin:24px 0; color:var(--g-muted); font-size:.82rem; }
+#unzip-guide .unzip-divider::before, #unzip-guide .unzip-divider::after { content:""; flex:1; height:1px; background:var(--g-line); }
 #unzip-guide pre { white-space:pre; -webkit-overflow-scrolling:touch; }
-@media(max-width:600px) {
+@media(max-width:640px) {
   #unzip-guide .unzip-vars { grid-template-columns:1fr; }
   #unzip-guide .unzip-choice { padding:12px; }
 }

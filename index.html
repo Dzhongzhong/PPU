@@ -1,0 +1,70 @@
+---
+layout: default
+title: 首页
+hide_title: true
+---
+
+<header class="site-header">
+  <div class="site-header__marks">
+    <a class="site-mark" href="{{ '/' | relative_url }}"><span class="site-mark__badge">AI</span><span>CODE LAB</span></a>
+    <a class="site-mark site-mark--right" href="https://github.com/Dzhongzhong/PPU" target="_blank" rel="noopener noreferrer"><span class="site-mark__badge">PPU</span><span>GITHUB</span></a>
+  </div>
+  <p class="site-kicker">Personal Technical Blog</p>
+  <h1>AI &amp; Code Lab</h1>
+  <p class="site-subtitle">个人技术博客 / PPU · Python · Linux</p>
+</header>
+
+<section class="course-section" id="welcome">
+  <h2>Welcome!</h2>
+  <div class="welcome-card">
+    <p>分享人工智能、Python 编程、科研计算环境与技术实践。这里的教程尽量做成可以边看边用的交互式文档：输入一次变量，路径和命令自动更新，复制后即可在服务器执行。</p>
+    <p>当前内容主要围绕 PPU 服务器环境恢复与文件管理，后续会继续补充可复用的实验环境、Linux 操作和 AI 工程笔记。</p>
+  </div>
+</section>
+
+<section class="course-section" id="guides">
+  <h2>精选教程</h2>
+  <div class="guide-grid">
+    <article class="guide-card">
+      <div class="guide-card__tags"><span>Python</span><span>PPU</span><span>环境配置</span></div>
+      <h3><a href="{{ '/ppu/' | relative_url }}">PPU Python 环境恢复操作指南</a></h3>
+      <p>通过备份压缩包快速恢复 Python 虚拟环境，支持动态项目目录和一键复制命令。</p>
+      <a class="guide-card__cta" href="{{ '/ppu/' | relative_url }}">打开交互式指南 →</a>
+    </article>
+    <article class="guide-card">
+      <div class="guide-card__tags"><span>Linux</span><span>PPU</span><span>文件管理</span></div>
+      <h3><a href="{{ '/unzip/' | relative_url }}">PPU 平台 ZIP 压缩包解压操作指南</a></h3>
+      <p>在 PPU 服务器上解压 ZIP 文件，支持项目名、压缩包名及目标目录动态配置和一键复制。</p>
+      <a class="guide-card__cta" href="{{ '/unzip/' | relative_url }}">打开交互式指南 →</a>
+    </article>
+  </div>
+</section>
+
+<section class="course-section" id="posts">
+  <h2>最新文章</h2>
+  <p class="section-note">按发布时间倒序排列；点击标题阅读全文。</p>
+  <div class="table-wrap">
+    <table class="post-table">
+      <thead>
+        <tr><th>日期</th><th>分类</th><th>文章</th></tr>
+      </thead>
+      <tbody>
+        {% for post in site.posts %}
+        <tr>
+          <td data-label="日期"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></td>
+          <td data-label="分类">{{ post.categories | join: " / " | escape }}</td>
+          <td data-label="文章"><a class="post-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span class="post-excerpt">{{ post.excerpt | strip_html | truncate: 120 | escape }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="course-section" id="about">
+  <h2>关于这个博客</h2>
+  <div class="welcome-card">
+    <p>这里记录 AI、编程、环境搭建和实验过程中遇到的问题，以及能够重复使用的解决方案。</p>
+    <p><a href="{{ '/about/' | relative_url }}">关于我</a> · <a href="{{ '/ppu/' | relative_url }}">PPU 环境恢复</a> · <a href="{{ '/unzip/' | relative_url }}">ZIP 文件解压</a> · <a href="https://github.com/Dzhongzhong/PPU" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></p>
+  </div>
+</section>

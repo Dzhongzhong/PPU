@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
+<meta name="theme-color" content="#4c1d95">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if page.extra_css %}{% for stylesheet in page.extra_css %}
+<link rel="stylesheet" href="{{ stylesheet | relative_url }}">
+{% endfor %}{% endif %}
+</head>
+<body>
+{% include site-nav.html %}
+<main id="content" class="main-content" role="main">
+{% unless page.hide_title %}
+<header class="page-intro">
+<p class="page-intro__kicker">AI &amp; CODE LAB</p>
+<h1>{{ page.title | default: site.title | escape }}</h1>
+{% if page.description %}<p class="page-intro__desc">{{ page.description | escape }}</p>{% endif %}
+{% if page.date %}<p class="page-intro__meta">📅 {{ page.date | date: "%Y-%m-%d" }}{% if page.categories.size > 0 %} · {{ page.categories | join: " / " }}{% endif %}</p>{% endif %}
+</header>
+{% endunless %}
+{{ content }}
+</main>
+<footer class="site-footer">
+<p>© AI &amp; Code Lab · <a href="https://github.com/Dzhongzhong/PPU" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · 使用 GitHub Pages + Jekyll 构建</p>
+</footer>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

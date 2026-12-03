@@ -2,6 +2,8 @@
 
 这是部署在 GitHub Pages 上的个人技术博客，使用 Jekyll + Markdown + HTML/CSS/JavaScript 构建，主要记录 PPU 服务器、Python 环境和科研计算中的可复用操作。
 
+页面结构参考 Stanford CS329Z 课程站点：固定顶部导航、居中标题区、章节式内容与日期/分类表格；主色由原本的红色改为深紫色。
+
 - 博客首页：<https://dzhongzhong.github.io/PPU/>
 - GitHub 仓库：<https://github.com/Dzhongzhong/PPU>
 - 站点基路径：`/PPU`
@@ -20,24 +22,44 @@
 ```text
 PPU/
 ├── _config.yml                 # Jekyll 配置（url、baseurl、主题）
+├── _layouts/
+│   └── default.html            # 全站布局：固定导航、页面标题、页脚
 ├── _includes/
-│   └── site-nav.html           # 全站导航
+│   └── site-nav.html           # 固定顶部导航
 ├── _posts/                     # Markdown 文章
-├── index.md                    # 首页与文章列表
+├── index.html                  # 首页与文章表格（纯 HTML + Liquid）
 ├── about.md                    # 关于页
 ├── ppu/index.html              # PPU Python 环境恢复交互页
 ├── unzip/index.html            # PPU ZIP 解压交互页
 ├── assets/
 │   ├── css/
-│   │   ├── site.css            # 导航与首页样式
+│   │   ├── site.css            # 全站布局、导航与首页样式
 │   │   ├── ppu.css             # 交互式指南共享样式
 │   │   └── unzip.css           # ZIP 页面专属样式
 │   └── js/
+│       ├── site.js             # 移动端导航展开/收起
 │       ├── ppu.js              # 环境恢复命令生成器
 │       └── unzip.js            # ZIP 解压命令生成器
+├── assets/images/
+│   └── favicon.svg             # 站点图标
 ├── CLAUDE.md                   # 长期维护规则
 └── README.md
 ```
+
+## 页面结构与主题
+
+- `_layouts/default.html` 统一输出 `<head>`、固定导航、页面标题和页脚，并加载 `assets/css/style.css`（Cayman 主题）与 `assets/css/site.css`。
+- 普通页面和文章默认由布局显示标题；标题下方会显示日期和分类（文章）或描述（页面）。
+- 需要自定义页面头部时，在 front matter 中设置 `hide_title: true`，页面内容自行提供标题区。
+- 页面专属 CSS 通过 front matter 的 `extra_css` 数组加载，例如：
+
+```yaml
+extra_css:
+  - /assets/css/ppu.css
+```
+
+- 首页使用 `index.html` 而非 Markdown，避免表格内的 HTML 被 Markdown 误判为代码块。
+- 深紫色主题变量定义在 `assets/css/site.css` 的 `:root` 中；交互式指南的变量定义在 `assets/css/ppu.css` 的 `:is(#ppu-guide, #unzip-guide)` 作用域中。
 
 ## 本地运行
 
@@ -74,21 +96,21 @@ tags: [Linux, PPU, unzip]
 正文内容……
 ```
 
-3. 如果文章需要出现在首页“精选教程”，同步修改 `index.md` 中的卡片。
+3. 首页“最新文章”表格会自动读取 `site.posts`，无需手动维护。
 4. 本地预览确认后提交。
 
 ## 添加新的交互式命令生成器
 
 建议复用现有结构：
 
-1. 新建页面目录，例如 `your-tool/index.html`，设置 `permalink: /your-tool/`。
-2. 页面引入共享样式 `assets/css/site.css`、`assets/css/ppu.css`，需要时新增独立 CSS。
-3. 页面根元素使用独立 `id`，并引入 `assets/css/ppu.css`。共享样式目前通过 `:is(#ppu-guide, #unzip-guide)` 作用于两个交互页；新增页面时需把新页面 ID 加入该作用域，或编写独立样式。
+1. 新建页面目录，例如 `your-tool/index.html`，front matter 中设置 `permalink: /your-tool/`、`hide_title: true`。
+2. 通过 `extra_css` 引入 `assets/css/ppu.css`；需要额外样式时再新建独立 CSS。
+3. 页面根元素使用独立 `id`。共享样式目前通过 `:is(#ppu-guide, #unzip-guide)` 作用于两个交互页；新增页面时需把新页面 ID 加入该作用域，或编写独立样式。
 4. 新建 `assets/js/your-tool.js`，只在浏览器本地生成命令。
 5. 所有用户输入必须经过白名单校验，禁止路径分隔符、引号、换行和 Shell 特殊字符。
 6. 使用 `textContent` 渲染用户输入，避免 XSS。
 7. 为每条命令提供复制按钮，并处理复制失败提示。
-8. 更新首页卡片、导航和 `_posts/` 中的文章入口。
+8. 更新首页卡片和 `_posts/` 中的文章入口。
 
 ## GitHub Pages 部署
 
@@ -118,5 +140,5 @@ git push origin main
 - 不提交密码、Token、API Key、私钥、服务器凭据或真实实验数据。
 - 不删除已有文章或对外链接；需要删除时先确认。
 - 不强制推送，不使用 `git reset --hard` 丢弃未提交内容。
-- 修改后在本地检查命令生成、复制按钮、移动端布局和原有页面。
+- 修改后在本地检查命令生成、复制按钮、导航、移动端布局和原有页面。
 - 推送后检查 GitHub Pages 构建结果，再报告线上链接。
